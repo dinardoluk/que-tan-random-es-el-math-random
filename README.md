@@ -11,6 +11,8 @@ La idea es experimentar con números aleatorios, algoritmos y generación proced
 
 Un espacio para probar ideas, jugar con el código y descubrir qué puede surgir a partir de unas pocas instrucciones y un poco de azar.
 
+PD: Este proyecto esta MUY vibecodeado.
+
 ---
 
 ## Experimentos
