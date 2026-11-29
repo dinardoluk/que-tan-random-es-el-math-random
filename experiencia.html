@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080808">
+
+  <title>RANDOM.LAB — Experiment 001</title>
+  <script type="module" crossorigin src="/assets/experimentOne-JgiwlAMV.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-CSS7q31_.js">
+  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-ChX9X87P.js">
+  <link rel="stylesheet" crossorigin href="/assets/gsap-D1PhyMS3.css">
+</head>
+
+<body class="min-h-screen overflow-hidden bg-neutral-950 text-white">
+
+  <main class="relative flex min-h-screen flex-col">
+
+    <!-- 3D SCENE -->
+    <div id="scene-container" class="absolute inset-0 z-0"></div>
+
+    <!-- INTERFACE -->
+    <div class="pointer-events-none relative z-10 flex min-h-screen flex-col">
+
+      <!-- HEADER -->
+      <header class="pointer-events-auto flex items-center justify-between border-b border-white/10 px-5 py-5 md:px-10">
+
+        <a href="index.html" class="text-sm font-semibold tracking-widest">
+          RANDOM<span class="text-neutral-500">.LAB</span>
+        </a>
+
+        <span class="text-xs tracking-widest text-neutral-500">
+          EXPERIMENT 001
+        </span>
+
+      </header>
+
+      <!-- INTRODUCTION -->
+      <section class="px-5 pt-8 md:px-10 md:pt-12">
+
+        <div>
+          <p class="text-xs tracking-widest text-neutral-500">
+            DISTRIBUCIÓN UNIFORME
+          </p>
+
+          <h1 class="mt-3 max-w-xl text-3xl font-light tracking-tight md:text-5xl">
+            El azar,
+            <span class="text-neutral-500">
+              en volumen.
+            </span>
+          </h1>
+
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-neutral-400">
+            Cada muestra genera una coordenada aleatoria.
+            Observá cómo se distribuyen las apariciones
+            en el espacio.
+          </p>
+        </div>
+
+      </section>
+
+      <!----------------------------------------------------->
+
+      <section class="group hidden pointer-events-auto mx-5 mt-8 lg:w-max max-w-xl md:mx-10" id="next-experience">
+
+        <div
+          class="block rounded-xl border border-white/15 bg-neutral-950/80 p-5 backdrop-blur-md transition duration-300 hover:border-white/30 hover:bg-neutral-900/90">
+
+          <div class="group-[.minimized]:hidden mb-4">
+            <div class="flex items-center justify-between">
+
+              <div class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+
+                <span class="text-xs tracking-widest text-neutral-400">
+                  SIGUIENTE EXPERIMENTO · 002
+                </span>
+              </div>
+
+              <button data-close class="text-lg cursor-pointer text-neutral-500 transition duration-300">
+                &#10005;
+              </button>
+
+            </div>
+
+            <h2 class="mt-4 max-w-lg text-lg font-light leading-snug md:text-xl">
+              Ya vimos cómo se distribuye el azar.
+              <span class="text-neutral-400">
+                Ahora descubramos qué puede construir.
+              </span>
+            </h2>
+
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500">
+              De coordenadas aleatorias a estructuras emergentes.
+              Explorá cómo decisiones simples pueden dar lugar
+              a formas complejas.
+            </p>
+          </div>
+
+          <a href="experiencia-arbol.html"
+            class="flex items-center gap-2 text-xs font-medium tracking-widest text-white">
+            EXPLORAR EXPERIMENTO 002
+            <span class="transition duration-300 group-hover:translate-x-2">
+              →
+            </span>
+          </a>
+
+        </div>
+
+      </section>
+
+      <!----------------------------------------------------->
+
+
+      <!-- FLEXIBLE SPACE -->
+      <div class="flex-1"></div>
+
+      <!-- CONTROL PANEL -->
+      <section
+        class="pointer-events-auto border-t border-white/10 bg-neutral-950/80 px-5 py-6 backdrop-blur-md md:px-10 md:py-8">
+
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+
+          <!-- STATISTICS -->
+          <div class="grid grid-cols-2 gap-8">
+
+            <div>
+              <p class="text-xs tracking-widest text-neutral-500">
+                TOTAL SAMPLES
+              </p>
+
+              <p id="total-samples" class="mt-2 text-3xl font-light tabular-nums md:text-4xl">
+                0
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs tracking-widest text-neutral-500">
+                LAST COORDINATE
+              </p>
+
+              <p id="last-sample" class="mt-2 text-lg font-light tabular-nums md:text-xl">
+                —
+              </p>
+            </div>
+
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="flex flex-wrap items-center gap-2">
+
+            <button data-samples="10"
+              class="rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white hover:text-black disabled:opacity-30">
+              +10
+            </button>
+
+            <button data-samples="10000"
+              class="rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white hover:text-black disabled:opacity-30">
+              +10.000
+            </button>
+
+            <button data-samples="100000"
+              class="rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white hover:text-black disabled:opacity-30">
+              +100.000
+            </button>
+
+            <button id="reset-experiment"
+              class="ml-2 rounded-full px-4 py-3 text-sm text-neutral-400 transition hover:text-white">
+              Reset
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- FOOTER INFO -->
+        <div class="mt-6 flex items-center justify-between text-xs tracking-widest text-neutral-600">
+          <span>GRID 100 x 100</span>
+          <span>MAX 5.000.000 SAMPLES</span>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+</body>
+
+</html>

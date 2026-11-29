@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="theme-color" content="#090909">
+	<meta name="description"
+		content="¿Qué tan random es Math.random()? Una experiencia interactiva para explorar la aleatoriedad computacional.">
+
+	<title>How Random Is Random? — Math.random()</title>
+
+  <script type="module" crossorigin src="/assets/main-CQVDdu8v.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-CSS7q31_.js">
+  <link rel="stylesheet" crossorigin href="/assets/gsap-D1PhyMS3.css">
+</head>
+
+<body class="bg-neutral-950 text-white antialiased">
+
+	<!-- NOISE -->
+	<div class="noise-layer pointer-events-none fixed inset-0 z-50"></div>
+
+	<main class="relative">
+
+		<!-- HERO -->
+		<section id="hero"
+			class="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 py-8 md:px-16 md:py-12">
+
+			<!-- HEADER -->
+			<header class="relative z-10 flex items-center justify-between">
+				<a href="#" class="font-mono text-sm tracking-widest">
+					RANDOM<span class="text-neutral-500">.LAB</span>
+				</a>
+
+				<span class="font-mono text-xs tracking-widest text-neutral-500">
+					EXPERIMENT 001
+				</span>
+			</header>
+
+			<!-- HERO CONTENT -->
+			<div class="relative z-10 my-24 max-w-5xl md:my-32">
+
+				<span class="mb-8 block font-mono text-xs uppercase tracking-[0.25em] text-neutral-500">
+					An exploration of computational randomness
+				</span>
+
+				<h1 class="text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+					¿Qué tan
+					<span class="text-neutral-500">random</span>
+					es el
+					<span class="italic">Math.random()</span>?
+				</h1>
+
+				<p class="mt-8 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">
+					Generamos números aleatorios constantemente.
+					Pero, ¿qué sucede cuando generamos miles, millones
+					de ellos?
+				</p>
+
+			</div>
+
+			<!-- SCROLL INDICATOR -->
+			<a href="#introduccion" class="group relative z-10 flex w-fit items-center gap-4">
+
+				<span
+					class="flex size-10 items-center justify-center rounded-full border border-neutral-700 transition-colors group-hover:bg-white group-hover:text-black">
+					↓
+				</span>
+
+				<span class="font-mono text-xs uppercase tracking-widest text-neutral-400">
+					Desliza para explorar
+				</span>
+
+			</a>
+
+			<span class="absolute bottom-10 right-8 hidden font-mono text-xs text-neutral-700 md:block">
+				01 / 03
+			</span>
+
+		</section>
+
+
+		<!-- INTRODUCTION -->
+		<section id="introduccion" class="relative border-t border-neutral-800 px-6 py-24 md:px-16 md:py-40">
+
+			<div class="mx-auto max-w-6xl">
+
+				<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+					01 — The fundamentals
+				</span>
+
+				<div class="mt-12 grid gap-12 md:grid-cols-2 md:gap-24">
+
+					<h2 class="text-4xl leading-tight tracking-tight md:text-6xl">
+						Primero, entendamos
+						<span class="text-neutral-500">el azar.</span>
+					</h2>
+
+					<div class="space-y-6 text-base leading-relaxed text-neutral-400 md:text-lg">
+
+						<p>
+							<span class="text-white">Math.random()</span>
+							es una función nativa de JavaScript que
+							devuelve un número pseudoaleatorio
+							comprendido entre 0 (inclusive) y 1
+							(exclusivo).
+						</p>
+
+						<p>
+							No necesita parámetros y cada ejecución
+							produce un nuevo valor dentro de ese intervalo.
+						</p>
+
+						<div class="rounded-lg border border-neutral-800 bg-neutral-900 p-5">
+
+							<span class="mb-4 block font-mono text-xs text-neutral-500">
+								JAVASCRIPT
+							</span>
+
+							<code class="font-mono text-sm leading-loose">
+                                <span class="text-purple-400">const</span>
+                                number =
+                                <span class="text-yellow-300">Math.random()</span>;
+
+                                <br>
+
+                                <span class="text-neutral-500">// 0.739284...</span>
+                            </code>
+
+						</div>
+
+						<p>
+							Es importante entender que hablamos de
+							<span class="text-white">pseudoaleatoriedad</span>:
+							los valores son producidos mediante un
+							algoritmo, no mediante un proceso de azar
+							físico.
+						</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+		<!-- HYPOTHESIS -->
+		<section id="hipotesis" class="relative border-t border-neutral-800 px-6 py-24 md:px-16 md:py-40">
+
+			<div class="mx-auto max-w-6xl">
+
+				<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+					02 — The hypothesis
+				</span>
+
+				<div class="mt-12 max-w-3xl">
+
+					<h2 class="text-4xl leading-tight tracking-tight md:text-6xl">
+						¿Qué sucede cuando
+						<span class="text-neutral-500">repetimos</span>
+						el proceso?
+					</h2>
+
+					<p class="mt-8 text-base leading-relaxed text-neutral-400 md:text-lg">
+						Imaginemos que ejecutamos Math.random()
+						5.000 veces y agrupamos los resultados en
+						diez intervalos iguales.
+					</p>
+
+					<p class="mt-5 text-base leading-relaxed text-neutral-400 md:text-lg">
+						Si la distribución es uniforme, esperamos
+						encontrar aproximadamente la misma cantidad
+						de apariciones en cada intervalo.
+					</p>
+
+				</div>
+
+
+				<!-- EXPECTED DISTRIBUTION -->
+				<div class="mt-20 rounded-xl border border-neutral-800 bg-neutral-900/50 p-5 md:p-10">
+
+					<div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+
+						<div>
+							<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+								Expected distribution
+							</span>
+
+							<h3 class="mt-2 text-xl">
+								Distribución uniforme
+							</h3>
+						</div>
+
+						<span class="font-mono text-xs text-neutral-500">
+							5,000 SAMPLES / 10 BINS
+						</span>
+
+					</div>
+
+
+					<!-- GRAPH -->
+					<div class="mt-12">
+
+						<div class="flex h-40 items-end gap-2 md:h-56 md:gap-4">
+
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+							<div class="h-3/4 flex-1 rounded-t-sm bg-neutral-500"></div>
+
+						</div>
+
+						<div class="mt-4 flex justify-between border-t border-neutral-800 pt-4 font-mono text-xs text-neutral-500">
+							<span>0.0</span>
+							<span>0.1</span>
+							<span>0.2</span>
+							<span class="hidden sm:block">0.3</span>
+							<span class="hidden sm:block">0.4</span>
+							<span class="hidden sm:block">0.5</span>
+							<span class="hidden sm:block">0.6</span>
+							<span class="hidden sm:block">0.7</span>
+							<span class="hidden sm:block">0.8</span>
+							<span class="hidden sm:block">0.9</span>
+							<span>1.0</span>
+						</div>
+
+					</div>
+
+
+					<div
+						class="mt-10 flex flex-col gap-4 border-t border-neutral-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+						<p class="max-w-md text-sm leading-relaxed text-neutral-500">
+							Cada intervalo debería acumular
+							aproximadamente 500 apariciones.
+							No necesariamente exactamente 500.
+						</p>
+
+						<span class="font-mono text-sm text-neutral-300">
+							≈ 500 / BIN
+						</span>
+
+					</div>
+
+				</div>
+
+
+				<div class="mt-12 max-w-2xl space-y-5">
+
+					<h3 class="text-2xl md:text-3xl">
+						Pero hay algo interesante.
+					</h3>
+
+					<p class="leading-relaxed text-neutral-400">
+						La distribución uniforme describe lo que
+						esperamos estadísticamente, pero no significa
+						que cada resultado sea idéntico ni que las
+						muestras aparezcan perfectamente ordenadas.
+					</p>
+
+					<p class="leading-relaxed text-neutral-400">
+						¿Qué aspecto tendrá realmente una enorme
+						cantidad de valores pseudoaleatorios cuando
+						los llevemos a un espacio tridimensional?
+					</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+		<!-- RANDOM PLAYGROUND -->
+		<section id="playground" class="relative border-t border-neutral-800 px-6 py-24 md:px-16 md:py-40">
+
+			<div class="mx-auto max-w-6xl">
+
+				<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+					03 — Your first experiment
+				</span>
+
+				<div class="mt-12 grid gap-12 md:grid-cols-2 md:gap-24">
+
+					<div>
+						<h2 class="text-4xl leading-tight tracking-tight md:text-6xl">
+							Antes de seguir
+							<span class="text-neutral-500">probemoslo.</span>
+						</h2>
+
+						<p class="mt-8 max-w-md leading-relaxed text-neutral-400">
+							Generá tantos números como quieras.
+							Cada vez que pulses el botón, JavaScript
+							ejecutará Math.random() y devolverá un nuevo valor.
+						</p>
+
+						<p class="mt-5 max-w-md leading-relaxed text-neutral-500">
+							¿Podés encontrar algún patrón simplemente
+							observando los resultados?
+						</p>
+					</div>
+
+					<!-- RANDOM GENERATOR -->
+
+					<div class="flex flex-col justify-center rounded-xl border border-neutral-800 bg-neutral-900/50 p-6 md:p-10">
+
+						<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+							Generated number
+						</span>
+
+						<div id="random-number" aria-live="polite"
+							class="my-12 break-all font-mono text-4xl tracking-tight text-white md:text-5xl">
+							0.00000000
+						</div>
+
+						<button id="generate-number" type="button"
+							class="flex w-full items-center justify-between border border-white px-6 py-5 font-mono text-xs uppercase tracking-widest transition-colors hover:bg-white hover:text-black">
+
+							Generar número
+
+							<span>↗</span>
+
+						</button>
+
+						<div class="mt-8 flex items-center justify-between border-t border-neutral-800 pt-6">
+
+							<span class="font-mono text-xs text-neutral-500">
+								TOTAL SAMPLES
+							</span>
+
+							<span id="sample-count" class="font-mono text-sm tabular-nums text-white">
+								0
+							</span>
+
+						</div>
+
+						<button id="reset-generator" type="button"
+							class="mt-6 self-start font-mono text-xs text-neutral-500 underline underline-offset-4 transition-colors hover:text-white">
+							Reiniciar experimento
+						</button>
+
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+		<!-- TRANSITION -->
+		<section id="experimento"
+			class="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-neutral-800 px-6 py-24 md:px-16">
+
+			<div class="relative z-10 mx-auto w-full max-w-6xl">
+
+				<span class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+					03 — The experiment
+				</span>
+
+				<h2 class="mt-10 max-w-4xl text-5xl leading-tight tracking-tight md:text-7xl lg:text-8xl">
+					Dejemos de
+					<span class="text-neutral-500">imaginar.</span>
+					Vamos a observar.
+				</h2>
+
+				<p class="mt-8 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">
+					Miles de coordenadas. Un espacio tridimensional.
+					Un algoritmo. Y una pregunta:
+					¿qué tan aleatorio puede parecer el azar?
+				</p>
+
+				<a href="experiencia.html"
+					class="mt-12 inline-flex items-center gap-5 border border-white px-7 py-5 font-mono text-xs uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-black">
+
+					Comenzar experiencia
+
+					<span>↗</span>
+
+				</a>
+
+			</div>
+
+		</section>
+
+	</main>
+
+
+</body>
+
+</html>
